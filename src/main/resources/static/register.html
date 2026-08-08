@@ -5,113 +5,249 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Register - Agrilink</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
+        /* Modern CSS Basics matching index.html */
+        :root {
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.5);
+            --secondary: #0ea5e9;
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #94a3b8;
+        }
+
         body {
-            background: radial-gradient(circle at top, #f1fbf3 0%, #eef7ee 55%, #ffffff 100%);
-            color: #1d4c28;
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
             overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
         }
-        .auth-card {
-            max-width: 920px;
-            margin: 4rem auto;
-            border-radius: 1.8rem;
+
+        /* Animated Background Mesh/Orbs */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: var(--dark);
             overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 40vw; height: 40vw; background: var(--primary); top: -10%; left: -10%; }
+        .orb-2 { width: 30vw; height: 30vw; background: var(--secondary); bottom: -5%; right: -5%; animation-delay: -5s; animation-duration: 25s; }
+        .orb-3 { width: 25vw; height: 25vw; background: #8b5cf6; top: 40%; left: 40%; animation-delay: -10s; animation-duration: 30s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Auth Card */
+        .auth-card {
+            max-width: 900px;
+            margin: auto;
+            border-radius: 2rem;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            overflow: hidden;
+            animation: fadeInUp 0.8s ease-out forwards;
             opacity: 0;
-            transform: translateY(24px);
-            animation: fadeInUp .9s ease forwards;
+            transform: translateY(30px);
         }
-        .auth-card .form-control {
-            border-radius: 1rem;
-            transition: border-color .25s ease, box-shadow .25s ease, transform .2s ease;
-        }
-        .auth-card .form-control:focus {
-            box-shadow: 0 0 0 0.2rem rgba(46, 125, 50, 0.18);
-            border-color: #2f7d37;
-            transform: scale(1.01);
-        }
+
         .auth-sidebar {
-            background: linear-gradient(180deg, #2f7d37 0%, #63a364 100%);
+            background: rgba(255, 255, 255, 0.03);
+            border-right: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .auth-form-container {
+            padding: 3rem;
+        }
+
+        /* Form Inputs */
+        .form-label {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
             color: #fff;
-            animation: slideIn .95s ease forwards;
-            opacity: 0;
-            transform: translateX(-20px);
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            transition: all 0.3s ease;
         }
-        .auth-sidebar h2 { font-weight: 700; }
-        .btn-accent {
-            background-color: #2f7d37;
-            border-color: #2f7d37;
-            transition: transform .2s ease, box-shadow .25s ease, background-color .25s ease;
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2);
+            color: #fff;
         }
-        .btn-accent:hover {
-            background-color: #27612f;
-            transform: translateY(-2px);
-            box-shadow: 0 14px 30px rgba(37, 97, 47, 0.18);
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.3);
         }
-        .card-body {
-            opacity: 0;
-            transform: translateY(16px);
-            animation: fadeInUp .9s ease .2s forwards;
+
+        /* For the select dropdown options to be visible */
+        .form-select option {
+            background: var(--dark);
+            color: #fff;
         }
+
+        /* Glowing Button */
+        .btn-glow {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 0.8rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.8);
+            color: white;
+        }
+
+        .back-link {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: rgba(255,255,255,0.6);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            z-index: 10;
+        }
+        
+        .back-link:hover {
+            color: #fff;
+        }
+
         @keyframes fadeInUp {
-            0% { opacity: 0; transform: translateY(24px); }
-            100% { opacity: 1; transform: translateY(0); }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        @keyframes slideIn {
-            0% { opacity: 0; transform: translateX(-20px); }
-            100% { opacity: 1; transform: translateX(0); }
+
+        @media (max-width: 768px) {
+            .auth-sidebar { display: none !important; }
+            .auth-form-container { padding: 2rem; }
         }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="card auth-card shadow-lg">
-        <div class="row g-0">
-            <div class="col-md-5 auth-sidebar d-flex flex-column justify-content-center p-5">
-                <h2>Create your account</h2>
-                <p class="text-white-75">Join Agrilink and start managing produce, orders, and marketplace access.</p>
-                <div class="mt-4">
-                    <p class="mb-1"><strong>Choose</strong> the right role for your work.</p>
-                    <p class="mb-0">Farmers sell produce. Customers buy fresh goods.</p>
+
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <div class="container py-5">
+        <div class="card auth-card border-0">
+            <div class="row g-0 h-100">
+                <div class="col-md-5 auth-sidebar">
+                    <h2 class="fw-bold mb-3 text-white">
+                        Join the Ecosystem
+                    </h2>
+                    <p class="text-white" style="font-size: 1.1rem; line-height: 1.6; opacity: 0.9;">
+                        Connect directly to the fastest growing agricultural marketplace. Start trading, transporting, and growing today.
+                    </p>
+                    <div class="mt-4">
+                        <div class="d-flex gap-3 mb-3">
+                            <span style="font-size: 1.5rem">👨‍🌾</span>
+                            <div>
+                                <h6 class="fw-bold mb-1 text-white">Farmer</h6>
+                                <p class="text-white small" style="opacity: 0.8;">Sell fresh produce directly.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 mb-3">
+                            <span style="font-size: 1.5rem">🛒</span>
+                            <div>
+                                <h6 class="fw-bold mb-1 text-white">Customer</h6>
+                                <p class="text-white small" style="opacity: 0.8;">Buy fresh from local farms.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-            </div>
-            <div class="col-md-7 p-5">
-                <div class="card-body">
-                    <h3 class="mb-4 text-success">Register for Agrilink</h3>
+                
+                <div class="col-md-7 auth-form-container">
+                    <h3 class="mb-4 fw-bold text-white">Create an Account</h3>
+                    
                     <form id="registerForm" novalidate>
-                        <div class="mb-3">
+                        <div class="mb-4">
                             <label class="form-label">Full Name</label>
-                            <input id="name" type="text" class="form-control" placeholder="Your full name" required />
+                            <input id="name" type="text" class="form-control" placeholder="John Doe" required />
                             <div class="invalid-feedback">Full name is required.</div>
                         </div>
-                        <div class="mb-3">
-                            <label class="form-label">Email</label>
+                        
+                        <div class="mb-4">
+                            <label class="form-label">Email Address</label>
                             <input id="email" type="email" class="form-control" placeholder="name@example.com" required />
                             <div class="invalid-feedback">Please enter a valid email address.</div>
                         </div>
-                        <div class="mb-3">
+                        
+                        <div class="mb-4">
                             <label class="form-label">Password</label>
-                            <input id="password" type="password" class="form-control" placeholder="Choose a strong password" required minlength="6" />
+                            <input id="password" type="password" class="form-control" placeholder="••••••••" required minlength="6" />
                             <div class="invalid-feedback">Password must be at least 6 characters.</div>
                         </div>
-                        <div class="mb-4">
-                            <label class="form-label">User Role</label>
+                        
+                        <div class="mb-5">
+                            <label class="form-label">Select Your Role</label>
                             <select id="role" class="form-select" required>
-                                <option value="">Select role</option>
-                                <option value="FARMER">FARMER</option>
-                                <option value="CUSTOMER">CUSTOMER</option>
+                                <option value="" selected disabled>Choose account type...</option>
+                                <option value="FARMER">Farmer (Sell produce)</option>
+                                <option value="CUSTOMER">Customer (Buy produce)</option>
                             </select>
                             <div class="invalid-feedback">Please choose a user role.</div>
                         </div>
-                        <button type="submit" class="btn btn-accent w-100 py-2">Register</button>
-                        <div id="registerError" class="text-danger small mt-3"></div>
+                        
+                        <button type="submit" class="btn btn-glow w-100">Create Account</button>
+                        
+                        <div id="registerError" class="text-danger small mt-3 text-center fw-bold"></div>
                     </form>
-                    <p class="text-muted mt-4 mb-0">Already registered? <a href="login.html" class="text-success">Login here</a></p>
+                    
+                    <p class="text-center text-white mt-4 mb-0" style="opacity: 0.9;">
+                        Already have an account? <a href="login.html" class="text-white fw-bold text-decoration-none border-bottom border-success">Sign in instead</a>
+                    </p>
                 </div>
             </div>
         </div>
     </div>
-</div>
+
 <script>
     const registerForm = document.getElementById('registerForm');
     const registerError = document.getElementById('registerError');
@@ -153,13 +289,6 @@
         });
     });
 </script>
-<script>
-  (function() {
-    const theme = localStorage.getItem('agrilinkTheme');
-    if (theme === 'dark') document.body.classList.add('theme-dark');
-  })();
-</script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-

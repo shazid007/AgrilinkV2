@@ -1,6 +1,7 @@
 package com.agrilink.models;
 
 import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 public abstract class User implements Serializable {
     protected String userId;
@@ -22,6 +23,7 @@ public abstract class User implements Serializable {
     public String getUserId() { return userId; }
     public String getName() { return name; }
     public String getEmail() { return email; }
+    @JsonIgnore
     public String getPassword() { return password; }
     public String getRole() { return role; }
     public double getWalletBalance() { return walletBalance; }

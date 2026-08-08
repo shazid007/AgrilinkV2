@@ -11,23 +11,29 @@ public class OrderService {
         this.allOrders = loadedOrders;
     }
 
-    public void placeOrder(Customer customer, Product product, int quantity) {
+    public Order placeOrder(Customer customer, Product product, int quantity) {
         if (product.getQuantity() < quantity) {
-            System.out.println("Failed: Not enough stock.");
-            return;
+            return null;
         }
-        String newOrderId = "ORD" + (allOrders.size() + 100);
-        Order order = new Order(newOrderId, customer, product, quantity);
+        double unitPrice = product.getCustomerPrice() > 0 ? product.getCustomerPrice() : product.getPrice();
+        double totalCost = unitPrice * quantity;
+        if (!customer.withdrawMoney(totalCost)) {
+            return null;
+        }
 
-        double totalCost = order.getTotalAmount();
-        if (customer.withdrawMoney(totalCost)) {
-            order.updateStatus("CONFIRMED");
-            allOrders.add(order);
-            product.setQuantity(product.getQuantity() - quantity);
-            System.out.println("Payment Successful! Order " + newOrderId + " is CONFIRMED.");
-        } else {
-            System.out.println("Payment Failed: Insufficient funds.");
-        }
+        int maxId = allOrders.stream()
+                .map(o -> {
+                    try { return Integer.parseInt(o.getOrderId().substring(3)); }
+                    catch (Exception e) { return 99; }
+                })
+                .max(Integer::compareTo).orElse(99);
+        String newOrderId = "ORD" + (maxId + 1);
+        Order order = new Order(newOrderId, customer, product, quantity);
+        order.updateStatus("CONFIRMED");
+        allOrders.add(order);
+        product.setQuantity(product.getQuantity() - quantity);
+        System.out.println("Payment Successful! Order " + newOrderId + " is CONFIRMED.");
+        return order;
     }
 
     public List<Order> getOrdersByCustomer(String customerId) {
@@ -36,6 +42,14 @@ public class OrderService {
             if (o.getCustomer().getUserId().equals(customerId)) customerOrders.add(o);
         }
         return customerOrders;
+    }
+
+    public List<Order> getOrdersByStatus(String status) {
+        List<Order> matching = new ArrayList<>();
+        for (Order o : allOrders) {
+            if (o.getStatus().equalsIgnoreCase(status)) matching.add(o);
+        }
+        return matching;
     }
     
     public List<Order> getAllSystemOrders() { return allOrders; } // Needed for saving

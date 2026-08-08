@@ -1,6 +1,8 @@
 package com.agrilink.models;
 
 import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Order implements Serializable {
     private String orderId;
@@ -9,6 +11,7 @@ public class Order implements Serializable {
     private int quantity;
     private double totalAmount;
     private String status;
+    private String orderDate;
 
     public Order(String orderId, Customer customer, Product product, int quantity) {
         this.orderId = orderId;
@@ -16,6 +19,7 @@ public class Order implements Serializable {
         this.product = product;
         this.quantity = quantity;
         this.status = "PENDING";
+        this.orderDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
         calculateTotal();
     }
 
@@ -39,4 +43,5 @@ public class Order implements Serializable {
     public int getQuantity() { return quantity; }
     public double getTotalAmount() { return totalAmount; }
     public String getStatus() { return status; }
+    public String getOrderDate() { return orderDate; }
 }

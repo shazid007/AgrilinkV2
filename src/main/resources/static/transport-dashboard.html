@@ -5,52 +5,237 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Transport Dashboard - Agrilink</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-        body { background: linear-gradient(180deg, #fff8ed 0%, #fdf8f1 100%); color: #663f1a; }
-        .card { border-radius: 1.4rem; }
-        .btn-success { background-color: #b56a1f; border-color: #b56a1f; }
-        .btn-success:hover { background-color: #8f5519; }
+        :root {
+            --primary: #f59e0b;
+            --primary-glow: rgba(245, 158, 11, 0.3);
+            --dark: #0f172a; 
+            --light: #f8fafc;
+            --white-glass: rgba(255, 255, 255, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.8);
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated Background Mesh/Orbs - Whitish/Warm Theme */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 45vw; height: 45vw; background: #ffedd5; top: -10%; left: -10%; } /* Pale Orange */
+        .orb-2 { width: 35vw; height: 35vw; background: #fef3c7; bottom: -5%; right: -5%; animation-delay: -5s; animation-duration: 25s; } /* Pale Yellow */
+        .orb-3 { width: 25vw; height: 25vw; background: #ffedd5; top: 30%; left: 30%; animation-delay: -10s; animation-duration: 30s; } /* Pale Orange */
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-navbar {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand { font-weight: 800; font-size: 1.8rem; color: #d97706 !important; letter-spacing: -0.5px; }
+
+        /* White Glass Cards */
+        .glass-card {
+            background: var(--white-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+        }
+
+        /* Glass Table Styles */
+        .table { color: var(--text-dark); margin-bottom: 0; }
+        .table th { background: transparent; color: var(--text-muted); border-bottom: 1px solid rgba(0,0,0,0.05); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; padding: 1.5rem 1rem; }
+        .table td { background: transparent; border-bottom: 1px solid rgba(0,0,0,0.03); color: var(--text-dark); padding: 1.5rem 1rem; vertical-align: middle; }
+        .table tbody tr:hover { background: rgba(255,255,255,0.5); }
+        .table tbody tr:last-child td { border-bottom: none; }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 0.5rem 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 25px rgba(245, 158, 11, 0.5); color: white; }
+
+        /* Animations */
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h1 class="h3 text-success">Transport Manager</h1>
-            <p class="text-muted mb-0">Track orders ready for logistics and confirm pick-up.</p>
-        </div>
-        <div class="d-flex gap-2">
-            <a href="index.html" class="btn btn-outline-secondary">Logout</a>
-        </div>
+
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-            <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
-                        <tr>
-                            <th>Order ID</th>
-                            <th>Pickup Location (Farmer)</th>
-                            <th>Drop-off (Warehouse)</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="4" class="text-center text-muted py-4">No transport orders available yet.</td>
-                        </tr>
-                    </tbody>
-                </table>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg glass-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Agrilink Transport</a>
+            <div class="ms-auto">
+                <a class="btn btn-outline-secondary rounded-pill px-4 fw-bold shadow-sm" style="background: white;" href="index.html">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container py-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-5 fade-in-up stagger-1">
+            <div>
+                <h1 class="display-6 fw-bold mb-2" style="color: #d97706;">Transport Manager</h1>
+                <p class="text-muted mb-0" style="font-size: 1.1rem;">Track orders ready for logistics and confirm pick-up.</p>
+            </div>
+        </div>
+
+        <div class="row g-4 fade-in-up stagger-2">
+            <div class="col-md-6">
+                <div class="glass-card p-0 overflow-hidden h-100">
+                    <div class="p-4 border-bottom" style="border-color: rgba(0,0,0,0.05) !important;">
+                        <h5 class="mb-0 fw-bold" style="color: #d97706;">Farm Pickups (To Warehouse)</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table w-100">
+                            <thead>
+                                <tr>
+                                    <th>Product ID</th>
+                                    <th>Farmer</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="transportBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <div class="glass-card p-0 overflow-hidden h-100">
+                    <div class="p-4 border-bottom" style="border-color: rgba(0,0,0,0.05) !important;">
+                        <h5 class="mb-0 fw-bold" style="color: #059669;">Customer Deliveries</h5>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table w-100">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Customer</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="deliveryBody"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
-</div>
+
 <script>
-  (function() {
-    const theme = localStorage.getItem('agrilinkTheme');
-    if (theme === 'dark') document.body.classList.add('theme-dark');
-  })();
+    async function loadTransport() {
+        const res = await fetch('/api/pending-pickups');
+        const items = await res.json();
+        const tbody = document.getElementById('transportBody');
+        tbody.innerHTML = '';
+        if (!items || items.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-5">No transport pickups available yet.</td></tr>';
+            return;
+        }
+        for (const p of items) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong class="text-dark">${escapeHtml(p.productId)}</strong></td>
+                <td class="text-muted">${escapeHtml(p.farmerId)}</td>
+                <td><button class="btn-glow" data-id="${escapeHtml(p.productId)}">Collect</button></td>
+            `;
+            tbody.appendChild(tr);
+        }
+        tbody.querySelectorAll('button[data-id]').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = e.currentTarget.getAttribute('data-id');
+                const r = await fetch('/api/pickups/' + encodeURIComponent(id) + '/collected', { method: 'POST' });
+                if (r.ok) loadTransport(); else alert('Failed to mark as collected');
+            });
+        });
+    }
+
+    async function loadDeliveries() {
+        const res = await fetch('/api/orders/pending-delivery');
+        const orders = await res.json();
+        const tbody = document.getElementById('deliveryBody');
+        tbody.innerHTML = '';
+        if (!orders || orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="3" class="text-center text-muted py-5">No pending customer deliveries.</td></tr>';
+            return;
+        }
+        for (const o of orders) {
+            const customerId = o.customer ? o.customer.userId : 'Unknown';
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong class="text-dark">${escapeHtml(o.orderId)}</strong></td>
+                <td class="text-muted">${escapeHtml(customerId)}</td>
+                <td><button class="btn-glow" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);" data-order-id="${escapeHtml(o.orderId)}">Deliver</button></td>
+            `;
+            tbody.appendChild(tr);
+        }
+        tbody.querySelectorAll('button[data-order-id]').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = e.currentTarget.getAttribute('data-order-id');
+                const r = await fetch('/api/orders/' + encodeURIComponent(id) + '/deliver', { method: 'POST' });
+                if (r.ok) loadDeliveries(); else alert('Failed to deliver order');
+            });
+        });
+    }
+
+    function escapeHtml(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    loadTransport().catch(()=>{});
+    loadDeliveries().catch(()=>{});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

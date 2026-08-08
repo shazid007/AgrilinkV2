@@ -12,6 +12,7 @@ public class Product implements Serializable {
     private int quantity;
     private boolean isApproved;
     private String status; // PENDING_APPROVAL, PENDING_PICKUP, IN_WAREHOUSE
+    private String photoFilename;
 
     public Product(String productId, String farmerId, String name, double price, String grade, int quantity) {
         this.productId = productId;
@@ -23,6 +24,7 @@ public class Product implements Serializable {
         this.quantity = quantity;
         this.isApproved = false;
         this.status = "PENDING_APPROVAL"; // শুরুতে অ্যাপ্রুভালের অপেক্ষায় থাকবে
+        this.photoFilename = null;
     }
 
     // Getters
@@ -40,6 +42,9 @@ public class Product implements Serializable {
     public void setApproved(boolean approved) { this.isApproved = approved; }
     public void setStatus(String status) { this.status = status; }
     public void setCustomerPrice(double price) { this.customerPrice = price; }
+    public void setQuantity(int quantity) { this.quantity = quantity; }
+    public String getPhotoFilename() { return photoFilename; }
+    public void setPhotoFilename(String photoFilename) { this.photoFilename = photoFilename; }
 
     @Override
     public String toString() {

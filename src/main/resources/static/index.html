@@ -3,92 +3,438 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Agrilink Web Portal</title>
+    <title>Agrilink | Modern Agricultural Marketplace</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        /* Modern CSS Reset & Basics */
+        :root {
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.5);
+            --secondary: #0ea5e9;
+            --secondary-glow: rgba(14, 165, 233, 0.5);
+            --dark: #0f172a;
+            --light: #f8fafc;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated Background Mesh/Orbs */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: var(--dark);
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 {
+            width: 40vw; height: 40vw;
+            background: var(--primary);
+            top: -10%; left: -10%;
+        }
+
+        .orb-2 {
+            width: 30vw; height: 30vw;
+            background: var(--secondary);
+            bottom: -5%; right: -5%;
+            animation-delay: -5s;
+            animation-duration: 25s;
+        }
+
+        .orb-3 {
+            width: 25vw; height: 25vw;
+            background: #8b5cf6;
+            top: 40%; left: 40%;
+            animation-delay: -10s;
+            animation-duration: 30s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-navbar {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, #34d399, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: #fff !important;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0; height: 2px;
+            bottom: -5px; left: 0;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 999px;
+            padding: 0.5rem 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            color: #fff;
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 0.6rem 2rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.8);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-title {
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+            animation: fadeUp 1s ease-out forwards;
+            opacity: 0;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            animation: fadeUp 1s ease-out 0.2s forwards;
+            opacity: 0;
+        }
+
+        .hero-buttons {
+            animation: fadeUp 1s ease-out 0.4s forwards;
+            opacity: 0;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .hero-glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 2rem;
+            padding: 3rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+            animation: fadeLeft 1s ease-out 0.3s forwards;
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        /* Glass Feature Cards */
+        .features-section {
+            padding: 5rem 0 10rem 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateY(0);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.2) rotate(5deg);
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeLeft {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+
+        /* Scroll Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive tweaks */
+        @media (max-width: 991px) {
+            .hero-glass-card { margin-top: 3rem; }
+            .hero-title { font-size: 3.5rem; }
+            .navbar-collapse {
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: blur(20px);
+                padding: 1rem;
+                border-radius: 1rem;
+                margin-top: 1rem;
+            }
+        }
+    </style>
 </head>
 <body>
-<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
-    <div class="container">
-        <a class="navbar-brand text-success fw-bold fs-4" href="index.html">Agrilink</a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
-                aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto align-items-center">
-                <li class="nav-item"><a class="nav-link" href="login.html">Login</a></li>
-                <li class="nav-item"><a class="nav-link" href="register.html">Register</a></li>
-                <li class="nav-item">
-                    <button id="themeToggle" class="btn btn-outline-secondary theme-toggle-btn ms-3" type="button">🌙 Dark</button>
-                </li>
-            </ul>
-        </div>
-    </div>
-</nav>
 
-<main class="container hero d-flex align-items-center">
-    <div class="row gx-5 gy-5 w-100 align-items-center">
-        <div class="col-lg-6">
-            <div class="card hero-card border-0 p-5 fade-in">
-                <div class="card-body">
-                    <p class="section-title mb-3">Welcome to Agrilink</p>
-                    <h1 class="display-5 fw-bold">Modern agriculture, local markets, simple digital workflows.</h1>
-                    <p class="lead text-muted mt-4">Empower farmers, customers, admins and transport managers with a lightweight web portal built for the local farm economy.</p>
-                    <div class="row g-3 mt-4">
-                        <div class="col-sm-6"><a class="btn btn-accent btn-lg w-100" href="login.html">Login</a></div>
-                        <div class="col-sm-6"><a class="btn btn-outline-success btn-lg w-100" href="register.html">Register</a></div>
+    <!-- Animated Mesh Background -->
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg glass-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Agrilink</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-3">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="btn btn-glass" href="login.html">Sign In</a></li>
+                    <li class="nav-item"><a class="btn btn-glow" href="register.html">Get Started</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="hero">
+        <div class="container">
+            <div class="row align-items-center gx-5">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h1 class="hero-title">
+                        Farm to Table, <br>
+                        <span style="background: linear-gradient(to right, #34d399, #0ea5e9); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">Reimagined.</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        Empowering local farmers, connecting communities, and streamlining agricultural commerce through our advanced digital marketplace.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="register.html" class="btn btn-glow btn-lg">Join the Platform</a>
+                        <a href="#features" class="btn btn-glass btn-lg">Explore Features</a>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-glass-card">
+                        <div class="d-flex align-items-center gap-4 mb-4">
+                            <div style="width: 60px; height: 60px; border-radius: 16px; background: rgba(16, 185, 129, 0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">
+                                🌾
+                            </div>
+                            <div>
+                                <h4 class="mb-1 fw-bold text-white">Fresh Harvests</h4>
+                                <p class="text-muted mb-0 small">Directly from verified local farmers.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-4 mb-4">
+                            <div style="width: 60px; height: 60px; border-radius: 16px; background: rgba(14, 165, 233, 0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">
+                                🚚
+                            </div>
+                            <div>
+                                <h4 class="mb-1 fw-bold text-white">Rapid Transport</h4>
+                                <p class="text-muted mb-0 small">Seamless logistics and supply chain.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-4">
+                            <div style="width: 60px; height: 60px; border-radius: 16px; background: rgba(139, 92, 246, 0.2); display: flex; align-items: center; justify-content: center; font-size: 1.8rem;">
+                                🛡️
+                            </div>
+                            <div>
+                                <h4 class="mb-1 fw-bold text-white">Secure Payments</h4>
+                                <p class="text-muted mb-0 small">Integrated multi-wallet marketplace logic.</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-        <div class="col-lg-6">
-            <div class="card border-0 shadow-sm overflow-hidden fade-in">
-                <img src="https://static.vecteezy.com/system/resources/thumbnails/070/108/604/small/fresh-produce-displayed-at-a-farmers-market-with-blank-chalkboard-sign-photo.jpg" alt="Fresh produce at a farmer's market" class="img-fluid rounded-4" loading="lazy" />
+    </main>
+
+    <!-- Features Section -->
+    <section id="features" class="features-section">
+        <div class="container">
+            <div class="text-center mb-5 reveal">
+                <h2 class="display-5 fw-bold mb-3 text-white">An Ecosystem Built for Growth</h2>
+                <p class="text-muted fs-5 max-w-2xl mx-auto">Agrilink provides specialized portals for every participant in the food supply chain.</p>
             </div>
-        </div>
-        <div class="col-12">
+            
             <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="card feature-card border-0 p-4">
-                        <h5 class="fw-semibold">Farmers</h5>
-                        <p class="text-muted">Register crops, submit products, and track approvals.</p>
+                <div class="col-md-6 col-lg-3 reveal stagger-1">
+                    <div class="feature-card">
+                        <span class="feature-icon">👨‍🌾</span>
+                        <h4 class="feature-title text-white">Farmers</h4>
+                        <p class="text-muted">Register your crops, submit yields, and track real-time approvals and payouts.</p>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card feature-card border-0 p-4">
-                        <h5 class="fw-semibold">Admin</h5>
-                        <p class="text-muted">Review products and monitor marketplace activity.</p>
+                <div class="col-md-6 col-lg-3 reveal stagger-2">
+                    <div class="feature-card">
+                        <span class="feature-icon">🛒</span>
+                        <h4 class="feature-title text-white">Customers</h4>
+                        <p class="text-muted">Browse a unified marketplace catalog, manage your digital wallet, and order fresh food.</p>
                     </div>
                 </div>
-                <div class="col-md-4">
-                    <div class="card feature-card border-0 p-4">
-                        <h5 class="fw-semibold">Customers</h5>
-                        <p class="text-muted">Browse fresh produce and place orders with ease.</p>
+                <div class="col-md-6 col-lg-3 reveal stagger-3">
+                    <div class="feature-card">
+                        <span class="feature-icon">🚛</span>
+                        <h4 class="feature-title text-white">Transport</h4>
+                        <p class="text-muted">Dedicated dashboards for drivers to manage warehouse pickups and end-user deliveries.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3 reveal stagger-4">
+                    <div class="feature-card">
+                        <span class="feature-icon">👑</span>
+                        <h4 class="feature-title text-white">Admin</h4>
+                        <p class="text-muted">Approve products, manage users, set platform pricing, and review system revenue.</p>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-</main>
+    </section>
 
-<script>
-    const themeToggle = document.getElementById('themeToggle');
-    const currentTheme = localStorage.getItem('agrilinkTheme') || 'light';
-
-    function applyTheme(theme) {
-        document.body.classList.toggle('theme-dark', theme === 'dark');
-        document.body.classList.toggle('theme-light', theme === 'light');
-        themeToggle.textContent = theme === 'dark' ? '☀️ Light' : '🌙 Dark';
-        localStorage.setItem('agrilinkTheme', theme);
-    }
-
-    themeToggle.addEventListener('click', () => {
-        applyTheme(document.body.classList.contains('theme-dark') ? 'light' : 'dark');
-    });
-
-    applyTheme(currentTheme);
-</script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Scroll Reveal Animation Logic
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+        
+        // Dynamic Navbar Background on Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('.glass-navbar');
+            if (window.scrollY > 50) {
+                nav.style.background = 'rgba(15, 23, 42, 0.85)';
+                nav.style.boxShadow = '0 10px 30px rgba(0,0,0,0.5)';
+            } else {
+                nav.style.background = 'rgba(15, 23, 42, 0.6)';
+                nav.style.boxShadow = 'none';
+            }
+        });
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

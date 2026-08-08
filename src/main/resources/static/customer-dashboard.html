@@ -5,47 +5,214 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Customer Dashboard - Agrilink</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-        body { background: linear-gradient(180deg, #eef5ff 0%, #f8fbff 100%); color: #0f3b6a; }
-        .wallet-card { border-radius: 1.5rem; border: 1px solid rgba(56, 102, 199, 0.12); }
-        .btn-primary { background-color: #1f5bb5; border-color: #1f5bb5; }
-        .btn-primary:hover { background-color: #15457f; }
+        :root {
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.5);
+            --dark: #0f172a; /* Deep navy base */
+            --darker: #020617;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated Background Mesh/Orbs */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: var(--darker);
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 45vw; height: 45vw; background: #0284c7; top: -10%; left: -10%; }
+        .orb-2 { width: 35vw; height: 35vw; background: #38bdf8; bottom: -5%; right: -5%; animation-delay: -5s; animation-duration: 25s; }
+        .orb-3 { width: 25vw; height: 25vw; background: #2563eb; top: 30%; left: 30%; animation-delay: -10s; animation-duration: 30s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-navbar {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: #7dd3fc !important;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #7dd3fc !important;
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 999px;
+            padding: 0.5rem 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(239, 68, 64, 0.2); /* Red tint for logout */
+            border-color: rgba(239, 68, 64, 0.4);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        /* Dashboard Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            padding: 2rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            transition: all 0.4s ease;
+        }
+        
+        .wallet-card {
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.2), rgba(2, 132, 199, 0.1));
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 0.6rem 2rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(14, 165, 233, 0.8);
+            color: white;
+        }
+
+        /* Glass Table Styles */
+        .table { color: #fff; margin-bottom: 0; }
+        .table th { background: transparent; color: rgba(255,255,255,0.7); border-bottom: 1px solid rgba(255,255,255,0.1); font-weight: 600; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; padding: 1.5rem 1rem; }
+        .table td { background: transparent; border-bottom: 1px solid rgba(255,255,255,0.05); color: #fff; padding: 1.5rem 1rem; vertical-align: middle; }
+        .table tbody tr:hover { background: rgba(255,255,255,0.02); }
+        .table tbody tr:last-child td { border-bottom: none; }
+
+        /* Status Chips */
+        .status-chip { padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; }
+        .status-chip.warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .status-chip.info { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.3); }
+        .status-chip.success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.3); }
+
+        /* Animations */
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-start gap-3 mb-4">
-        <div>
-            <h1 class="h3 text-primary">Customer Hub</h1>
-            <p class="text-muted mb-0">Explore products, top up your wallet, and track orders.</p>
-        </div>
-        <div class="d-flex gap-2">
-            <a href="index.html" class="btn btn-outline-primary">Logout</a>
-            <a href="shop.html" class="btn btn-primary">Shop Now</a>
-        </div>
+
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
 
-    <div class="row g-4 mb-4">
-        <div class="col-md-7">
-            <div class="card wallet-card shadow-sm p-4 fade-in">
-                <div class="d-flex justify-content-between align-items-center">
-                    <div>
-                        <p class="text-uppercase text-muted mb-1">Wallet Balance</p>
-                        <h2 id="walletBalance">$0.00</h2>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg glass-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Agrilink</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="customer-dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="btn btn-glass ms-3" href="index.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-5 fade-in-up stagger-1">
+            <div>
+                <h1 class="display-5 fw-bold text-white mb-2">Customer Hub</h1>
+                <p class="text-white" style="opacity: 0.8; font-size: 1.1rem;">Track your orders and manage your funds.</p>
+            </div>
+            <a href="shop.html" class="btn btn-glow">Start Shopping</a>
+        </div>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-6 col-lg-5 fade-in-up stagger-2">
+                <div class="glass-card wallet-card h-100 d-flex flex-column justify-content-center">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <div>
+                            <p class="text-uppercase fw-bold mb-2" style="color: #7dd3fc; letter-spacing: 1px;">Available Balance</p>
+                            <h2 id="walletBalance" class="display-4 fw-bold text-white mb-0">$0.00</h2>
+                        </div>
+                        <a href="wallet-topup.html" class="btn btn-glass px-4" style="border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.15);">Top-up</a>
                     </div>
-                    <a href="wallet-topup.html" class="btn btn-outline-success">Top-up Wallet</a>
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="card shadow-sm fade-in">
-        <div class="card-body">
-            <h5 class="mb-3">Recent Orders</h5>
+        <div class="glass-card p-0 overflow-hidden fade-in-up stagger-3">
+            <div class="p-4 border-bottom" style="border-color: rgba(255,255,255,0.1) !important;">
+                <h5 class="mb-0 fw-bold text-white">Recent Orders</h5>
+            </div>
             <div class="table-responsive">
-                <table class="table table-hover align-middle mb-0">
-                    <thead class="table-light">
+                <table class="table w-100">
+                    <thead>
                         <tr>
                             <th>Order ID</th>
                             <th>Order Date</th>
@@ -53,16 +220,16 @@
                             <th>Delivery Status</th>
                         </tr>
                     </thead>
-                    <tbody>
+                    <tbody id="ordersBody">
                         <tr>
-                            <td colspan="4" class="text-center text-muted py-4">No orders yet.</td>
+                            <td colspan="4" class="text-center py-4" style="color: rgba(255,255,255,0.5);">No orders yet.</td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </div>
-</div>
+
 <script>
     const walletBalance = document.getElementById('walletBalance');
 
@@ -76,13 +243,36 @@
         walletBalance.textContent = `$${Number(data.walletBalance).toFixed(2)}`;
     }
 
+    async function loadCustomerOrders() {
+        const stored = localStorage.getItem('agrilinkUser');
+        if (!stored) return;
+        const { userId } = JSON.parse(stored);
+        const response = await fetch(`/api/orders?customerId=${encodeURIComponent(userId)}`);
+        if (!response.ok) return;
+        const orders = await response.json();
+        const body = document.getElementById('ordersBody');
+        if (!orders || orders.length === 0) {
+            body.innerHTML = '<tr><td colspan="4" class="text-center py-4" style="color: rgba(255,255,255,0.5);">No orders yet.</td></tr>';
+            return;
+        }
+        body.innerHTML = '';
+        for (const order of orders) {
+            const tr = document.createElement('tr');
+            let badgeClass = order.status === 'DELIVERED' ? 'success' : (order.status === 'IN_TRANSIT' ? 'info' : 'warning');
+            tr.innerHTML = `
+                <td><strong class="text-white fs-6">${escapeHtml(order.orderId)}</strong></td>
+                <td style="color: rgba(255,255,255,0.8);">${escapeHtml(order.orderDate || '')}</td>
+                <td style="color: #7dd3fc; font-size: 1.1rem;"><strong>$${Number(order.totalAmount).toFixed(2)}</strong></td>
+                <td><span class="status-chip ${badgeClass}">${escapeHtml(order.status)}</span></td>
+            `;
+            body.appendChild(tr);
+        }
+    }
+
+    function escapeHtml(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
     loadCustomerWallet();
-</script>
-<script>
-  (function() {
-    const theme = localStorage.getItem('agrilinkTheme');
-    if (theme === 'dark') document.body.classList.add('theme-dark');
-  })();
+    loadCustomerOrders();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

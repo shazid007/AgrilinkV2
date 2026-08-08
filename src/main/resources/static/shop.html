@@ -5,43 +5,303 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Shop - Agrilink</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-        body { background: linear-gradient(180deg, #eaf2ff 0%, #f8fbff 100%); color: #1b3f75; }
-        .product-card { border-radius: 1.35rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-        .product-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(35, 85, 155, 0.08); }
-        .btn-outline-secondary { border-color: #8f9fbf; color: #38548f; }
-        .btn-outline-secondary:hover { background: rgba(56, 84, 143, 0.08); }
-        .btn-outline-primary { color: #1b3f75; border-color: #1b3f75; }
+        :root {
+            --primary: #0ea5e9;
+            --primary-glow: rgba(14, 165, 233, 0.5);
+            --dark: #0f172a; 
+            --darker: #020617;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated Background Mesh/Orbs */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: var(--darker);
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 45vw; height: 45vw; background: #0284c7; top: -10%; left: -10%; }
+        .orb-2 { width: 35vw; height: 35vw; background: #38bdf8; bottom: -5%; right: -5%; animation-delay: -5s; animation-duration: 25s; }
+        .orb-3 { width: 25vw; height: 25vw; background: #2563eb; top: 30%; left: 30%; animation-delay: -10s; animation-duration: 30s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-navbar {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand { font-weight: 800; font-size: 1.8rem; color: #7dd3fc !important; letter-spacing: -0.5px; }
+        .nav-link { color: rgba(255, 255, 255, 0.8) !important; font-weight: 600; margin: 0 0.5rem; transition: color 0.3s ease; }
+        .nav-link:hover, .nav-link.active { color: #7dd3fc !important; }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 999px;
+            padding: 0.5rem 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+        .btn-glass:hover { background: rgba(239, 68, 64, 0.2); border-color: rgba(239, 68, 64, 0.4); transform: translateY(-2px); color: #fff; }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #0ea5e9, #0284c7);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 0.6rem 2rem;
+            font-weight: 700;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transition: all 0.3s ease;
+        }
+        .btn-glow:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 0 30px rgba(14, 165, 233, 0.8); color: white; }
+
+        /* Glass Product Card */
+        .product-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 20px 40px rgba(14, 165, 233, 0.15);
+        }
+
+        .product-card img {
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .status-chip { padding: 0.3rem 0.8rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+        .status-chip.info { background: rgba(14, 165, 233, 0.2); color: #7dd3fc; border: 1px solid rgba(14, 165, 233, 0.3); }
+
+        .form-control-glass {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            color: #fff !important;
+        }
+        .form-control-glass:focus {
+            background: rgba(255, 255, 255, 0.15) !important;
+            border-color: #38bdf8 !important;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.2) !important;
+        }
+
+        .btn-outline-glass {
+            color: #7dd3fc;
+            border-color: #7dd3fc;
+            border-radius: 999px;
+            font-weight: 600;
+            background: transparent;
+        }
+        .btn-outline-glass:hover { background: rgba(125, 211, 252, 0.1); color: #bae6fd; }
+
+        /* Animations */
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h1 class="h3 text-success">Marketplace</h1>
-            <p class="text-muted mb-0">Browse available agricultural products.</p>
+
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg glass-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Agrilink</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="cart.html">Cart</a></li>
+                    <li class="nav-item"><a class="nav-link" href="customer-dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="btn btn-glass ms-3" href="index.html">Logout</a></li>
+                </ul>
+            </div>
         </div>
-        <div class="d-flex gap-2">
-            <a href="customer-dashboard.html" class="btn btn-outline-secondary">Back to Dashboard</a>
-            <a href="index.html" class="btn btn-outline-primary">Logout</a>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container py-5">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-5 fade-in-up">
+            <div>
+                <h1 class="display-6 fw-bold text-white mb-2">Marketplace</h1>
+                <p class="text-white" style="opacity: 0.8; font-size: 1.1rem;">Fresh agricultural products directly from farms.</p>
+            </div>
+            <div>
+                <a id="cartButton" href="cart.html" class="btn btn-glow">🛒 Cart (0)</a>
+            </div>
+        </div>
+
+        <div class="row g-4 fade-in-up" id="productsRow" style="animation-delay: 0.2s;">
+            <!-- Rendered by JS -->
         </div>
     </div>
 
-    <div class="row g-4">
-        <div class="col-12">
-            <div class="card product-card shadow-sm p-5 text-center">
-                <h4 class="text-muted">No products available yet.</h4>
-                <p class="text-muted mb-0">Register and add products to populate the marketplace.</p>
-            </div>
-        </div>
-    </div>
-</div>
 <script>
-  (function() {
-    const theme = localStorage.getItem('agrilinkTheme');
-    if (theme === 'dark') document.body.classList.add('theme-dark');
-  })();
+    async function loadShop() {
+        const res = await fetch('/api/shop/catalog');
+        const items = await res.json();
+        const row = document.getElementById('productsRow');
+        row.innerHTML = '';
+        if (!items || items.length === 0) {
+            row.innerHTML = `<div class="col-12"><div class="product-card p-5 text-center"><h4 class="text-white opacity-75">No products available yet.</h4><p class="text-white opacity-50 mb-0">Check back later when farmers list new produce.</p></div></div>`;
+            return;
+        }
+        for (const p of items) {
+            const img = p.photoFilename ? '/uploads/' + p.photoFilename : 'https://via.placeholder.com/320x220?text=Product';
+            const isOutOfStock = p.quantity <= 0;
+            const stockText = isOutOfStock ? `<span class="text-danger fw-bold">Out of Stock</span>` : `${p.quantity} kg available`;
+            const buttonHtml = isOutOfStock ? 
+                `<button class="btn btn-sm btn-outline-danger rounded-pill px-3 fw-semibold" disabled>Out of Stock</button>` :
+                `<button class="btn btn-sm btn-outline-glass px-3" data-product-id="${escapeHtml(p.productId)}">Options</button>`;
+                
+            const col = document.createElement('div'); col.className = 'col-md-4';
+            col.innerHTML = `
+                <div class="product-card h-100 d-flex flex-column">
+                    <img src="${img}" class="card-img-top"/>
+                    <div class="card-body d-flex flex-column p-4">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <h5 class="fw-bold text-white mb-0">${escapeHtml(p.name)}</h5>
+                            <span class="status-chip info">Grade ${escapeHtml(p.grade)}</span>
+                        </div>
+                        <p class="small mb-4" style="color: rgba(255,255,255,0.6);">${stockText}</p>
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <h4 class="mb-0 fw-bold" style="color: #38bdf8;">$${Number(p.customerPrice || p.price).toFixed(2)}<span class="fs-6 fw-normal" style="color: rgba(255,255,255,0.5);">/kg</span></h4>
+                                ${buttonHtml}
+                            </div>
+                            ${!isOutOfStock ? `
+                            <div class="collapse" id="buyOptions-${escapeHtml(p.productId)}">
+                                <div class="rounded-4 p-3 mt-3" style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);">
+                                    <label class="form-label small fw-bold text-white mb-2" style="opacity:0.8;">Quantity (kg)</label>
+                                    <div class="input-group input-group-sm mb-3">
+                                        <input type="number" min="1" max="${p.quantity}" value="1" class="form-control form-control-glass buy-qty" data-product-id="${escapeHtml(p.productId)}" />
+                                    </div>
+                                    <button class="btn btn-glow w-100 add-to-cart" data-product-id="${escapeHtml(p.productId)}" style="padding: 0.5rem 1rem;">Add to Cart</button>
+                                </div>
+                            </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                </div>
+            `;
+            row.appendChild(col);
+        }
+        
+        row.querySelectorAll('button[data-product-id]').forEach(button => {
+            if (button.classList.contains('add-to-cart')) return;
+            button.addEventListener('click', () => {
+                const productId = button.getAttribute('data-product-id');
+                const target = document.getElementById('buyOptions-' + productId);
+                if (target) {
+                    if(target.classList.contains('show')) target.classList.remove('show');
+                    else target.classList.add('show');
+                }
+            });
+        });
+        row.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', () => addToCart(button.getAttribute('data-product-id')));
+        });
+    }
+
+    function getCart() {
+        try {
+            return JSON.parse(localStorage.getItem('agrilinkCart') || '[]');
+        } catch (e) {
+            return [];
+        }
+    }
+
+    function saveCart(cart) {
+        localStorage.setItem('agrilinkCart', JSON.stringify(cart));
+        updateCartButton();
+    }
+
+    function updateCartButton() {
+        const cart = getCart();
+        const button = document.getElementById('cartButton');
+        if (button) button.textContent = `🛒 Cart (${cart.reduce((sum, item) => sum + item.quantity, 0)})`;
+    }
+
+    function addToCart(productId) {
+        const input = document.querySelector(`input.buy-qty[data-product-id='${productId}']`);
+        const qty = Number(input?.value || 1);
+        if (qty < 1) return alert('Please choose at least 1 kg.');
+
+        const cart = getCart();
+        const existing = cart.find(item => item.productId === productId);
+        if (existing) {
+            existing.quantity += qty;
+        } else {
+            cart.push({ productId, quantity: qty });
+        }
+        saveCart(cart);
+        
+        // Visual feedback
+        const btn = document.querySelector(`button.add-to-cart[data-product-id='${productId}']`);
+        const originalText = btn.textContent;
+        btn.textContent = 'Added! ✓';
+        btn.style.background = '#10b981';
+        setTimeout(() => {
+            btn.textContent = originalText;
+            btn.style.background = '';
+        }, 1500);
+    }
+
+    function escapeHtml(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    updateCartButton();
+    loadShop().catch(()=>{});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

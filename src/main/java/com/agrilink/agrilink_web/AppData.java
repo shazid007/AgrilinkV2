@@ -27,7 +27,8 @@ public class AppData {
 
     public AppData() {
         List<User> loadedUsers = DataManager.loadList("users.dat");
-        if (loadedUsers.isEmpty()) {
+        boolean isFirstRun = loadedUsers.isEmpty();
+        if (isFirstRun) {
             loadedUsers.add(new Admin("A1", "Super Admin", "admin@agrilink.com", "admin123"));
             loadedUsers.add(new TransportManager("T1", "Transport Driver", "driver@agrilink.com", "driver123"));
         }
@@ -42,6 +43,10 @@ public class AppData {
         this.orderService = new OrderService(loadedOrders);
         this.transportService = new TransportService(orderService);
         this.catalogItems = loadedCatalog;
+        
+        if (isFirstRun) {
+            saveAll();
+        }
     }
 
     public AuthService getAuthService() {

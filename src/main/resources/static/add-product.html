@@ -5,47 +5,272 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Add Product - Agrilink</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-        body { background: linear-gradient(180deg, #e7f7e8 0%, #f8fcf7 100%); color: #1e4f26; }
-        .form-card { max-width: 640px; margin: 4rem auto; border-radius: 1.5rem; border: 1px solid rgba(46, 125, 46, 0.12); }
-        .btn-success { background-color: #2f7d37; border-color: #2f7d37; }
-        .btn-success:hover { background-color: #27612f; }
+        :root {
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.5);
+            --dark: #064e3b; /* Deep green base */
+            --darker: #022c22;
+            --light: #f8fafc;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--darker);
+            color: var(--light);
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated Background Mesh/Orbs */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: var(--darker);
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.6;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 45vw; height: 45vw; background: #059669; top: -10%; left: -10%; }
+        .orb-2 { width: 35vw; height: 35vw; background: #34d399; bottom: -5%; right: -5%; animation-delay: -5s; animation-duration: 25s; }
+        .orb-3 { width: 25vw; height: 25vw; background: #047857; top: 30%; left: 30%; animation-delay: -10s; animation-duration: 30s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Navbar */
+        .glass-navbar {
+            background: rgba(2, 44, 34, 0.6);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            font-size: 1.8rem;
+            color: #6ee7b7 !important;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important;
+            font-weight: 600;
+            margin: 0 0.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: #6ee7b7 !important;
+        }
+
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 600;
+            border-radius: 999px;
+            padding: 0.5rem 1.5rem;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-glass:hover {
+            background: rgba(239, 68, 64, 0.2); 
+            border-color: rgba(239, 68, 64, 0.4);
+            transform: translateY(-2px);
+            color: #fff;
+        }
+
+        /* Glass Form Card */
+        .form-card {
+            max-width: 580px;
+            margin: 3rem auto;
+            border-radius: 2rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+            padding: 3rem;
+        }
+
+        /* Form Inputs */
+        .form-label {
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            letter-spacing: 0.5px;
+            font-size: 0.9rem;
+        }
+
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.05) !important;
+            border: 1px solid rgba(255, 255, 255, 0.1) !important;
+            color: #fff !important;
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus, .form-select:focus {
+            background: rgba(255, 255, 255, 0.1) !important;
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 15px rgba(16, 185, 129, 0.2) !important;
+            color: #fff !important;
+        }
+        
+        .form-control::placeholder {
+            color: rgba(255, 255, 255, 0.3) !important;
+        }
+
+        .form-select option {
+            background: var(--darker);
+            color: #fff;
+        }
+
+        /* Glowing Submit Button */
+        .btn-glow {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            padding: 1rem;
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            box-shadow: 0 0 20px var(--primary-glow);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-glow:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 30px rgba(16, 185, 129, 0.8);
+            color: white;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="card form-card shadow-sm p-4 fade-in">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <div>
-                <h1 class="h4 text-success">Add Product for Approval</h1>
-                <p class="text-muted mb-0">Send your crop listing to the admin for review.</p>
-            </div>
-            <div class="d-flex gap-2">
-            <a href="farmer-dashboard.html" class="btn btn-outline-secondary">Back to Dashboard</a>
-            <a href="index.html" class="btn btn-outline-success">Logout</a>
-        </div>
-        </div>
-        <form>
-            <div class="mb-3">
-                <label class="form-label">Catalog Item</label>
-                <select class="form-select">
-                    <option selected>Select item</option>
-                </select>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Quantity (in kg)</label>
-                <input type="number" min="1" class="form-control" placeholder="Enter quantity" />
-            </div>
-            <button type="submit" class="btn btn-success">Submit for Approval</button>
-        </form>
+
+    <!-- Animated Mesh Background -->
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
-</div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg glass-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">Agrilink</a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="farmer-dashboard.html">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="add-product.html">Add Product</a></li>
+                    <li class="nav-item"><a class="nav-link" href="my-products.html">My Products</a></li>
+                    <li class="nav-item"><a class="btn btn-glass ms-3" href="index.html">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card form-card">
+            <div class="text-center mb-5">
+                <div style="font-size: 3rem; margin-bottom: 1rem;">📦</div>
+                <h1 class="h3 fw-bold text-white mb-2">List New Produce</h1>
+                <p class="mb-0 fs-6 text-white" style="opacity: 0.8;">Submit your fresh crop to the marketplace for admin review.</p>
+            </div>
+            
+            <form id="submitProductForm">
+                <div class="mb-4">
+                    <label class="form-label text-uppercase letter-spacing-1">Catalog Item</label>
+                    <select id="catalogSelect" class="form-select form-select-lg" required>
+                        <option value="" selected disabled>Select item from catalog</option>
+                    </select>
+                </div>
+                
+                <div class="mb-5">
+                    <label class="form-label text-uppercase letter-spacing-1">Quantity (in kg)</label>
+                    <input id="quantityInput" type="number" min="1" class="form-control form-control-lg" placeholder="Enter quantity available" required />
+                </div>
+                
+                <input id="farmerIdInput" type="hidden" />
+                
+                <button type="submit" class="btn btn-glow w-100">Submit for Approval</button>
+            </form>
+        </div>
+    </div>
+
 <script>
-  (function() {
-    const theme = localStorage.getItem('agrilinkTheme');
-    if (theme === 'dark') document.body.classList.add('theme-dark');
-  })();
+    async function loadCatalogIntoSelect() {
+        try {
+            const res = await fetch('/api/catalog');
+            const items = await res.json();
+            const sel = document.getElementById('catalogSelect');
+            sel.innerHTML = '<option value="" selected disabled>Select item from catalog</option>';
+            for (const it of items) {
+                const opt = document.createElement('option');
+                opt.value = it.itemId;
+                opt.textContent = `${it.name} (Grade ${it.grade}) - $${Number(it.farmerPrice).toFixed(2)}`;
+                sel.appendChild(opt);
+            }
+        } catch (e) { console.error(e); }
+    }
+
+    function getCurrentUserId() {
+        try { const u = JSON.parse(localStorage.getItem('agrilinkUser')); return u && u.userId; } catch(e){return null}
+    }
+
+    document.getElementById('submitProductForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const itemId = document.getElementById('catalogSelect').value;
+        const qty = document.getElementById('quantityInput').value;
+        const farmerId = getCurrentUserId() || prompt('Enter your farmer id (e.g. F1)');
+        if (!farmerId) return alert('Farmer id required');
+        const res = await fetch('/api/products', {
+            method: 'POST', headers: {'Content-Type':'application/json'},
+            body: JSON.stringify({ farmerId, itemId, quantity: qty })
+        });
+        if (res.ok) {
+            alert('Product submitted for approval');
+            document.getElementById('submitProductForm').reset();
+        } else {
+            const err = await res.json().catch(()=>({error:'Unknown'}));
+            alert('Failed: ' + (err.error||''));
+        }
+    });
+
+    loadCatalogIntoSelect();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>

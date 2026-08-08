@@ -8,45 +8,53 @@
     <link href="css/style.css" rel="stylesheet" />
     <style>
         body { background: linear-gradient(180deg, #eaf2ff 0%, #f8fbff 100%); color: #1b3f75; }
-        .topup-card { max-width: 520px; margin: 4rem auto; border-radius: 1.5rem; border: 1px solid rgba(27, 63, 117, 0.12); }
-        .quick-button { min-width: 100px; }
-        .btn-success { background-color: #1b3f75; border-color: #1b3f75; }
-        .btn-success:hover { background-color: #152f5a; }
+        .topup-card { max-width: 480px; margin: 2rem auto; border-radius: 1.5rem; border: none; background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(16px); }
+        body.theme-dark .topup-card { background: rgba(30, 41, 59, 0.9); }
+        .btn-outline-secondary { border-color: #8f9fbf; color: #38548f; }
+        .btn-outline-secondary:hover { background: rgba(56, 84, 143, 0.08); }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="card topup-card shadow-sm p-4 fade-in">
-        <div class="mb-4">
-            <h1 class="h4 text-success">Wallet Top-up</h1>
-            <p class="text-muted mb-0">Securely add funds to your customer wallet.</p>
+<nav class="customer-navbar px-4 py-3 d-flex justify-content-between align-items-center">
+    <a href="index.html" class="fs-4 fw-bold text-decoration-none" style="color: #1f5bb5; letter-spacing: 0.05em;">Agrilink</a>
+    <div class="d-flex gap-3 align-items-center">
+        <a href="shop.html" class="text-decoration-none fw-semibold" style="color: #475569;">Shop</a>
+        <a href="cart.html" class="text-decoration-none fw-semibold" style="color: #475569;">Cart</a>
+        <a href="customer-dashboard.html" class="text-decoration-none fw-semibold" style="color: #475569;">Dashboard</a>
+        <a href="index.html" class="btn btn-sm btn-outline-secondary ms-2">Logout</a>
+    </div>
+</nav>
+
+<div class="customer-layout">
+<div class="container py-5">
+    <div class="card topup-card shadow-lg p-5 fade-in">
+        <div class="text-center mb-5">
+            <h1 class="h3 fw-bold text-primary mb-2">Wallet Management</h1>
+            <p class="text-muted mb-0 fs-6">Securely add funds or withdraw from your account.</p>
         </div>
         <form id="walletForm">
-            <div class="mb-3">
-                <label class="form-label">Amount ($)</label>
-                <input id="amount" type="number" class="form-control" placeholder="Enter amount" min="1" required />
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Action</label>
-                <select id="actionMode" class="form-select">
-                    <option value="TOPUP">Top-up</option>
-                    <option value="WITHDRAW">Withdraw</option>
+            <div class="mb-4">
+                <label class="form-label fw-bold text-muted small text-uppercase letter-spacing-1">Transaction Type</label>
+                <select id="actionMode" class="form-select form-select-lg rounded-3">
+                    <option value="TOPUP">Deposit Funds</option>
+                    <option value="WITHDRAW">Withdraw Funds</option>
                 </select>
             </div>
-            <div class="mb-3 d-flex flex-wrap gap-2">
-                <button type="button" class="btn btn-outline-success quick-button">$50</button>
-                <button type="button" class="btn btn-outline-success quick-button">$100</button>
-                <button type="button" class="btn btn-outline-success quick-button">$500</button>
+            <div class="mb-4">
+                <label class="form-label fw-bold text-muted small text-uppercase letter-spacing-1">Amount ($)</label>
+                <input id="amount" type="number" class="form-control form-control-lg rounded-3 text-center fs-3 fw-bold text-primary" placeholder="0.00" min="1" required />
             </div>
-            <button type="submit" class="btn btn-success w-100">Update Wallet</button>
+            <div class="mb-5 d-flex justify-content-between gap-2" id="presetContainer">
+                <div class="preset-chip text-center flex-grow-1" data-val="50">$50</div>
+                <div class="preset-chip text-center flex-grow-1" data-val="100">$100</div>
+                <div class="preset-chip text-center flex-grow-1" data-val="500">$500</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill fw-bold shadow-sm">Confirm Transaction</button>
         </form>
-        <div id="message" class="mt-3 text-center text-danger"></div>
-        <div class="mt-3 text-end">
-            <div class="d-flex gap-3">
-                <a href="customer-dashboard.html" class="text-primary">Back to Dashboard</a>
-                <a href="index.html" class="text-primary">Logout</a>
-            </div>
-        </div>
+        <div id="message" class="mt-3 text-center fw-semibold"></div>
+    </div>
+</div>
+</div>
     </div>
 </div>
 <script>
@@ -54,11 +62,13 @@
     const amountInput = document.getElementById('amount');
     const actionMode = document.getElementById('actionMode');
     const message = document.getElementById('message');
-    const quickButtons = document.querySelectorAll('.quick-button');
+    const quickButtons = document.querySelectorAll('.preset-chip');
 
     quickButtons.forEach(button => {
         button.addEventListener('click', () => {
-            amountInput.value = button.textContent.replace('$', '');
+            quickButtons.forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            amountInput.value = button.getAttribute('data-val');
         });
     });
 
@@ -90,7 +100,13 @@
         message.classList.remove('text-danger');
         message.classList.add('text-success');
         message.textContent = `Wallet updated: $${Number(data.walletBalance).toFixed(2)}`;
-        setTimeout(() => window.location.href = 'customer-dashboard.html', 1500);
+        
+        setTimeout(() => {
+            const role = JSON.parse(stored).role;
+            if (role === 'ADMIN') window.location.href = 'admin-dashboard.html';
+            else if (role === 'FARMER') window.location.href = 'farmer-dashboard.html';
+            else window.location.href = 'customer-dashboard.html';
+        }, 1500);
     });
 </script>
 <script>

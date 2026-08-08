@@ -5,77 +5,298 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Admin Catalog - Agrilink</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
-    <link href="css/style.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
     <style>
-        body { background: linear-gradient(180deg, #eaf0ff 0%, #f7f9ff 100%); color: #102f62; }
-        .page-heading { color: #1b3f75; }
-        .table-card { border-radius: 1.4rem; }
-        .btn-success { background-color: #1b3f75; border-color: #1b3f75; }
-        .btn-success:hover { background-color: #152f5a; }
-        .btn-outline-secondary { color: #1b3f75; border-color: #c5d1ea; }
+        :root {
+            --primary: #4f46e5;
+            --primary-glow: rgba(79, 70, 229, 0.3);
+            --dark: #0f172a; 
+            --light: #f8fafc;
+            --white-glass: rgba(255, 255, 255, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.8);
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated Background Mesh/Orbs - Whitish/Pastel Theme */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 45vw; height: 45vw; background: #e0e7ff; top: -10%; left: -10%; }
+        .orb-2 { width: 35vw; height: 35vw; background: #fce7f3; bottom: -5%; right: -5%; animation-delay: -5s; animation-duration: 25s; }
+        .orb-3 { width: 25vw; height: 25vw; background: #ccfbf1; top: 30%; left: 30%; animation-delay: -10s; animation-duration: 30s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Sidebar */
+        .sidebar {
+            min-height: 100vh;
+            width: 260px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-right: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.02);
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 2rem;
+            z-index: 100;
+        }
+
+        .sidebar-brand { font-weight: 800; font-size: 1.8rem; color: var(--primary); letter-spacing: -0.5px; text-decoration: none; display: block; margin-bottom: 3rem; }
+        .sidebar .nav-link { color: var(--text-muted); font-weight: 600; border-radius: 1rem; padding: 1rem 1.2rem; margin-bottom: 0.5rem; transition: all 0.3s ease; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(255, 255, 255, 0.8); color: var(--primary); box-shadow: 0 4px 15px rgba(79, 70, 229, 0.1); }
+
+        .admin-main { margin-left: 260px; padding: 3rem; }
+
+        /* White Glass Cards */
+        .glass-card {
+            background: var(--white-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+        }
+
+        /* Glass Form Control */
+        .form-control {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-dark);
+            border-radius: 1rem;
+            padding: 0.8rem 1.2rem;
+        }
+        .form-control:focus {
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        /* Glass Table Styles */
+        .table { color: var(--text-dark); margin-bottom: 0; }
+        .table th { background: transparent; color: var(--text-muted); border-bottom: 1px solid rgba(0,0,0,0.05); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; padding: 1.5rem 1rem; }
+        .table td { background: transparent; border-bottom: 1px solid rgba(0,0,0,0.03); color: var(--text-dark); padding: 1.5rem 1rem; vertical-align: middle; }
+        .table tbody tr:hover { background: rgba(255,255,255,0.5); }
+        .table tbody tr:last-child td { border-bottom: none; }
+
+        .status-chip { padding: 0.4rem 1rem; border-radius: 999px; font-size: 0.85rem; font-weight: 700; }
+        .status-chip.info { background: rgba(14, 165, 233, 0.1); color: #0284c7; border: 1px solid rgba(14, 165, 233, 0.2); }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            font-weight: 600;
+            padding: 0.8rem 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+        .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5); color: white; }
+
+        .btn-outline-primary-glass { color: #4f46e5; border: 1px solid #4f46e5; border-radius: 999px; background: transparent; font-weight: 600; }
+        .btn-outline-primary-glass:hover { background: rgba(79, 70, 229, 0.1); color: #4338ca; }
+
+        .btn-outline-danger-glass { color: #ef4444; border: 1px solid #ef4444; border-radius: 999px; background: transparent; font-weight: 600; }
+        .btn-outline-danger-glass:hover { background: rgba(239, 68, 64, 0.1); color: #dc2626; }
+
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 100%; min-height: auto; position: relative; padding: 1rem; }
+            .admin-main { margin-left: 0; padding: 1.5rem; }
+        }
     </style>
 </head>
 <body>
-<div class="container py-5">
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <div>
-            <h1 class="h3 page-heading">Manage Catalog</h1>
-            <p class="text-muted mb-0">Add new items and review your marketplace catalog.</p>
-        </div>
-        <div class="d-flex gap-2">
-            <a href="admin-dashboard.html" class="btn btn-outline-secondary">Back to Dashboard</a>
-            <a href="index.html" class="btn btn-outline-primary">Logout</a>
-        </div>
+
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
     </div>
 
-    <div class="card shadow-sm mb-4 p-4 fade-in">
-        <h5 class="mb-3">Add New Catalog Item</h5>
-        <form class="row g-3">
-            <div class="col-md-3">
-                <label class="form-label">Item Name</label>
-                <input type="text" class="form-control" placeholder="Wheat" />
-            </div>
-            <div class="col-md-3">
-                <label class="form-label">Grade</label>
-                <input type="text" class="form-control" placeholder="Premium" />
-            </div>
-            <div class="col-md-3">
-                <label class="form-label">Base Price per kg</label>
-                <input type="number" class="form-control" placeholder="120" />
-            </div>
-            <div class="col-md-3 d-flex align-items-end">
-                <button type="submit" class="btn btn-success w-100">Add Item</button>
-            </div>
-        </form>
-    </div>
+    <aside class="sidebar">
+        <a class="sidebar-brand" href="index.html">Agrilink Admin</a>
+        <nav class="nav flex-column gap-2">
+            <a class="nav-link" href="admin-dashboard.html">Dashboard</a>
+            <a class="nav-link" href="admin-approval.html">Approve Products</a>
+            <a class="nav-link active" href="admin-catalog.html">Manage Catalog</a>
+            <a class="nav-link" href="admin-warehouse.html">Warehouse</a>
+            <a class="nav-link" href="admin-transactions.html">System Transactions</a>
+        </nav>
+    </aside>
 
-    <div class="card table-card shadow-sm fade-in">
-        <div class="card-body p-0">
+    <main class="admin-main">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-5 fade-in-up stagger-1">
+            <div>
+                <h1 class="display-6 fw-bold mb-2" style="color: var(--primary);">Manage Catalog</h1>
+                <p class="text-muted mb-0" style="font-size: 1.1rem;">Add new items and review your marketplace catalog.</p>
+            </div>
+            <a href="index.html" class="btn btn-outline-secondary rounded-pill px-4 fw-bold shadow-sm" style="background: white;">Logout</a>
+        </div>
+
+        <div class="glass-card mb-5 fade-in-up stagger-2 p-5">
+            <h5 class="mb-4 fw-bold text-dark">Add New Catalog Item</h5>
+            <form id="addCatalogForm" class="row g-4 align-items-end">
+                <div class="col-md-3">
+                    <label class="form-label text-muted fw-bold small text-uppercase">Item Name</label>
+                    <input id="itemName" type="text" class="form-control" placeholder="Wheat" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-muted fw-bold small text-uppercase">Grade</label>
+                    <input id="itemGrade" type="text" class="form-control" placeholder="Premium" required />
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label text-muted fw-bold small text-uppercase">Base Price per kg ($)</label>
+                    <input id="itemPrice" type="number" step="0.01" class="form-control" placeholder="120" required />
+                </div>
+                <div class="col-md-3">
+                    <button type="submit" class="btn-glow w-100">Add Item</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="glass-card p-0 overflow-hidden fade-in-up stagger-2 mb-5">
             <div class="table-responsive">
-                <table class="table table-striped mb-0">
-                    <thead class="table-light">
+                <table class="table w-100">
+                    <thead>
                         <tr>
                             <th>Item Name</th>
                             <th>Grade</th>
                             <th>Base Price per kg</th>
-                            <th>Available Quantity</th>
+                            <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td colspan="4" class="text-center text-muted py-4">No catalog items yet.</td>
-                        </tr>
+                    <tbody id="catalogTableBody">
                     </tbody>
                 </table>
             </div>
         </div>
-    </div>
-</div>
+    </main>
+
 <script>
-  (function() {
-    const theme = localStorage.getItem('agrilinkTheme');
-    if (theme === 'dark') document.body.classList.add('theme-dark');
-  })();
+    async function loadCatalog() {
+        const res = await fetch('/api/catalog');
+        const items = await res.json();
+        const tbody = document.getElementById('catalogTableBody');
+        tbody.innerHTML = '';
+        if (!items || items.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="4" class="text-center text-muted py-5">No catalog items yet.</td></tr>';
+            return;
+        }
+        for (const it of items) {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td><strong style="color: var(--primary);">${escapeHtml(it.name)}</strong></td>
+                <td><span class="status-chip info">Grade ${escapeHtml(it.grade)}</span></td>
+                <td><strong style="font-size: 1.1rem;">$${Number(it.farmerPrice).toFixed(2)}</strong></td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary-glass px-3 me-2" data-edit="${escapeHtml(it.itemId)}">Edit</button>
+                    <button class="btn btn-sm btn-outline-danger-glass px-3" data-id="${escapeHtml(it.itemId)}">Delete</button>
+                </td>
+            `;
+            tbody.appendChild(tr);
+        }
+        tbody.querySelectorAll('button[data-id]').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = e.currentTarget.getAttribute('data-id');
+                if (!confirm('Delete this catalog item?')) return;
+                const r = await fetch('/api/catalog/' + encodeURIComponent(id), { method: 'DELETE' });
+                if (r.ok) loadCatalog(); else alert('Failed to delete');
+            });
+        });
+        tbody.querySelectorAll('button[data-edit]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = e.currentTarget.getAttribute('data-edit');
+                enterEditMode(id, items, tbody);
+            });
+        });
+    }
+
+    function enterEditMode(itemId, items, tbody) {
+        const item = items.find(i => i.itemId === itemId);
+        if (!item) return;
+        const rows = Array.from(tbody.querySelectorAll('tr'));
+        const row = rows.find(r => r.querySelector('button[data-edit]') && r.querySelector('button[data-edit]').getAttribute('data-edit') === itemId);
+        if (!row) return;
+        row.innerHTML = `
+            <td><input class="form-control" value="${escapeHtml(item.name)}" id="edit-name-${itemId}"/></td>
+            <td><input class="form-control" value="${escapeHtml(item.grade)}" id="edit-grade-${itemId}"/></td>
+            <td><input class="form-control" type="number" step="0.01" value="${Number(item.farmerPrice).toFixed(2)}" id="edit-price-${itemId}"/></td>
+            <td class="d-flex gap-2">
+                <button class="btn-glow" style="padding: 0.5rem 1rem;" id="save-${itemId}">Save</button>
+                <button class="btn btn-secondary rounded-pill fw-bold" id="cancel-${itemId}">Cancel</button>
+            </td>
+        `;
+        document.getElementById(`save-${itemId}`).addEventListener('click', async () => {
+            const name = document.getElementById(`edit-name-${itemId}`).value;
+            const grade = document.getElementById(`edit-grade-${itemId}`).value;
+            const farmerPrice = document.getElementById(`edit-price-${itemId}`).value;
+            const r = await fetch('/api/catalog/' + encodeURIComponent(itemId), {
+                method: 'PUT', headers: {'Content-Type':'application/json'},
+                body: JSON.stringify({ name, grade, farmerPrice })
+            });
+            if (r.ok) loadCatalog(); else alert('Failed to update');
+        });
+        document.getElementById(`cancel-${itemId}`).addEventListener('click', () => loadCatalog());
+    }
+
+    function escapeHtml(s){ return (s||'').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    document.getElementById('addCatalogForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('itemName').value;
+        const grade = document.getElementById('itemGrade').value;
+        const farmerPrice = document.getElementById('itemPrice').value;
+        const res = await fetch('/api/catalog', {
+            method: 'POST', headers: { 'Content-Type':'application/json' },
+            body: JSON.stringify({ name, grade, farmerPrice })
+        });
+        if (res.ok) {
+            document.getElementById('addCatalogForm').reset();
+            loadCatalog();
+        } else {
+            const err = await res.json().catch(()=>({error:'Unknown'}));
+            alert('Failed to add: ' + (err.error||'')); 
+        }
+    });
+
+    loadCatalog().catch(()=>{});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
