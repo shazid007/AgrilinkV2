@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Wallet - Agrilink</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-glow: rgba(79, 70, 229, 0.3);
+            --dark: #0f172a; 
+            --light: #f8fafc;
+            --white-glass: rgba(255, 255, 255, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.8);
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated Background Mesh/Orbs - Whitish/Pastel Theme */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 45vw; height: 45vw; background: #e0e7ff; top: -10%; left: -10%; }
+        .orb-2 { width: 35vw; height: 35vw; background: #fce7f3; bottom: -5%; right: -5%; animation-delay: -5s; animation-duration: 25s; }
+        .orb-3 { width: 25vw; height: 25vw; background: #ccfbf1; top: 30%; left: 30%; animation-delay: -10s; animation-duration: 30s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Sidebar */
+        .sidebar {
+            min-height: 100vh;
+            width: 260px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-right: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.02);
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 2rem;
+            z-index: 100;
+        }
+
+        .sidebar-brand { font-weight: 800; font-size: 1.8rem; color: var(--primary); letter-spacing: -0.5px; text-decoration: none; display: block; margin-bottom: 3rem; }
+        .sidebar .nav-link { color: var(--text-muted); font-weight: 600; border-radius: 1rem; padding: 1rem 1.2rem; margin-bottom: 0.5rem; transition: all 0.3s ease; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(255, 255, 255, 0.8); color: var(--primary); box-shadow: 0 4px 15px rgba(79, 70, 229, 0.1); }
+
+        .admin-main { margin-left: 260px; padding: 3rem; }
+
+        /* White Glass Cards */
+        .glass-card {
+            background: var(--white-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+        }
+
+        .topup-card { max-width: 500px; margin: 2rem auto; }
+        
+        .form-control, .form-select {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            color: var(--text-dark);
+            border-radius: 1rem;
+            padding: 1rem 1.2rem;
+        }
+        .form-control:focus, .form-select:focus {
+            background: #fff;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .preset-chip {
+            cursor: pointer;
+            padding: 0.8rem 1rem;
+            border-radius: 1rem;
+            border: 1px solid rgba(79, 70, 229, 0.2);
+            background: rgba(255,255,255,0.5);
+            color: var(--primary);
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+        .preset-chip:hover, .preset-chip.active {
+            background: rgba(79, 70, 229, 0.1);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-glow {
+            background: linear-gradient(135deg, #4f46e5, #4338ca);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1rem 1.2rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+        .btn-glow:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(79, 70, 229, 0.5); color: white; }
+
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 100%; min-height: auto; position: relative; padding: 1rem; }
+            .admin-main { margin-left: 0; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <aside class="sidebar">
+        <a class="sidebar-brand" href="index.html">Agrilink Admin</a>
+        <nav class="nav flex-column gap-2">
+            <a class="nav-link" href="admin-dashboard.html">Dashboard</a>
+            <a class="nav-link" href="admin-approval.html">Approve Products</a>
+            <a class="nav-link" href="admin-catalog.html">Manage Catalog</a>
+            <a class="nav-link" href="admin-warehouse.html">Warehouse</a>
+            <a class="nav-link" href="admin-transactions.html">System Transactions</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-5 fade-in-up stagger-1">
+            <div>
+                <h1 class="display-6 fw-bold mb-2" style="color: var(--primary);">Admin Wallet</h1>
+                <p class="text-muted mb-0" style="font-size: 1.1rem;">Deposit funds to the platform to approve and purchase from farmers.</p>
+            </div>
+            <a href="index.html" class="btn btn-outline-secondary rounded-pill px-4 fw-bold shadow-sm" style="background: white;">Logout</a>
+        </div>
+
+        <div class="glass-card topup-card p-5 fade-in-up stagger-2">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold mb-2" style="color: var(--primary);">Fund Deposit</h2>
+                <p class="text-muted mb-0">Securely manage funds for your admin account.</p>
+            </div>
+            <form id="walletForm">
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-muted small text-uppercase" style="letter-spacing: 1px;">Transaction Type</label>
+                    <select id="actionMode" class="form-select">
+                        <option value="TOPUP">Deposit Funds</option>
+                        <option value="WITHDRAW">Withdraw Funds</option>
+                    </select>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-bold text-muted small text-uppercase" style="letter-spacing: 1px;">Amount ($)</label>
+                    <input id="amount" type="number" class="form-control text-center display-6 fw-bold" style="color: var(--primary); padding-top: 1.5rem; padding-bottom: 1.5rem;" placeholder="0.00" min="1" required />
+                </div>
+                <div class="mb-5 d-flex justify-content-between gap-3" id="presetContainer">
+                    <div class="preset-chip text-center flex-grow-1" data-val="1000">$1000</div>
+                    <div class="preset-chip text-center flex-grow-1" data-val="5000">$5000</div>
+                    <div class="preset-chip text-center flex-grow-1" data-val="10000">$10k</div>
+                </div>
+                <button type="submit" class="btn-glow w-100">Confirm Transaction</button>
+            </form>
+            <div id="message" class="mt-4 text-center fw-bold fs-5"></div>
+        </div>
+    </main>
+
+<script>
+    const walletForm = document.getElementById('walletForm');
+    const amountInput = document.getElementById('amount');
+    const actionMode = document.getElementById('actionMode');
+    const message = document.getElementById('message');
+    const quickButtons = document.querySelectorAll('.preset-chip');
+
+    quickButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            quickButtons.forEach(b => b.classList.remove('active'));
+            button.classList.add('active');
+            amountInput.value = button.getAttribute('data-val');
+        });
+    });
+
+    walletForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        message.textContent = '';
+        const stored = localStorage.getItem('agrilinkUser');
+        if (!stored) {
+            message.textContent = 'Please login again first.';
+            message.className = 'mt-4 text-center fw-bold fs-5 text-danger';
+            return;
+        }
+
+        const { userId } = JSON.parse(stored);
+        const amount = Number(amountInput.value);
+        const action = actionMode.value;
+
+        const response = await fetch('/api/user/wallet', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ userId, amount, action })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            message.textContent = data.error || 'Unable to update wallet.';
+            message.className = 'mt-4 text-center fw-bold fs-5 text-danger';
+            return;
+        }
+
+        message.className = 'mt-4 text-center fw-bold fs-5 text-success';
+        message.textContent = `Wallet updated: $${Number(data.walletBalance).toFixed(2)}`;
+        
+        setTimeout(() => {
+            window.location.href = 'admin-dashboard.html';
+        }, 1500);
+    });
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
