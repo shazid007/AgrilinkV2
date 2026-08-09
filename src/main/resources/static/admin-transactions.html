@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Total System Transactions - Agrilink</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-glow: rgba(79, 70, 229, 0.3);
+            --dark: #0f172a; 
+            --light: #f8fafc;
+            --white-glass: rgba(255, 255, 255, 0.7);
+            --border-glass: rgba(255, 255, 255, 0.8);
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Animated Background Mesh/Orbs - Whitish/Pastel Theme */
+        .bg-mesh {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            background: #f8fafc;
+            overflow: hidden;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(90px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+
+        .orb-1 { width: 45vw; height: 45vw; background: #e0e7ff; top: -10%; left: -10%; }
+        .orb-2 { width: 35vw; height: 35vw; background: #fce7f3; bottom: -5%; right: -5%; animation-delay: -5s; animation-duration: 25s; }
+        .orb-3 { width: 25vw; height: 25vw; background: #ccfbf1; top: 30%; left: 30%; animation-delay: -10s; animation-duration: 30s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(10vw, 15vh) scale(1.2); }
+            66% { transform: translate(-15vw, 5vh) scale(0.9); }
+            100% { transform: translate(0, -10vh) scale(1.1); }
+        }
+
+        /* Glassmorphism Sidebar */
+        .sidebar {
+            min-height: 100vh;
+            width: 260px;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-right: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 10px 0 30px rgba(0,0,0,0.02);
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 2rem;
+            z-index: 100;
+        }
+
+        .sidebar-brand { font-weight: 800; font-size: 1.8rem; color: var(--primary); letter-spacing: -0.5px; text-decoration: none; display: block; margin-bottom: 3rem; }
+        .sidebar .nav-link { color: var(--text-muted); font-weight: 600; border-radius: 1rem; padding: 1rem 1.2rem; margin-bottom: 0.5rem; transition: all 0.3s ease; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(255, 255, 255, 0.8); color: var(--primary); box-shadow: 0 4px 15px rgba(79, 70, 229, 0.1); }
+
+        .admin-main { margin-left: 260px; padding: 3rem; }
+
+        /* White Glass Cards */
+        .glass-card {
+            background: var(--white-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: 1.5rem;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            transition: all 0.4s ease;
+        }
+        .glass-card:hover {
+            box-shadow: 0 15px 35px rgba(79, 70, 229, 0.08);
+            transform: translateY(-4px);
+        }
+
+        /* Glass Table Styles */
+        .table { color: var(--text-dark); margin-bottom: 0; }
+        .table th { background: transparent; color: var(--text-muted); border-bottom: 1px solid rgba(0,0,0,0.05); font-weight: 700; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; padding: 1.5rem 1rem; }
+        .table td { background: transparent; border-bottom: 1px solid rgba(0,0,0,0.03); color: var(--text-dark); padding: 1.5rem 1rem; vertical-align: middle; }
+        .table tbody tr:hover { background: rgba(255,255,255,0.5); }
+        .table tbody tr:last-child td { border-bottom: none; }
+
+        .badge { border-radius: 999px; padding: 0.4rem 1rem; font-weight: 600; font-size: 0.75rem; }
+        .bg-warning { background: rgba(245, 158, 11, 0.1) !important; color: #d97706 !important; border: 1px solid rgba(245, 158, 11, 0.2); }
+        .bg-success { background: rgba(16, 185, 129, 0.1) !important; color: #059669 !important; border: 1px solid rgba(16, 185, 129, 0.2); }
+        .bg-secondary { background: rgba(100, 116, 139, 0.1) !important; color: #475569 !important; border: 1px solid rgba(100, 116, 139, 0.2); }
+        .bg-light { background: rgba(255,255,255,0.8) !important; color: #1e293b !important; border: 1px solid rgba(0,0,0,0.1) !important; }
+
+        .tx-breakdown span { display: block; margin-bottom: 0.2rem; }
+
+        .fade-in-up { animation: fadeInUp 0.8s ease-out forwards; opacity: 0; transform: translateY(30px); }
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+        @media (max-width: 992px) {
+            .sidebar { width: 100%; min-height: auto; position: relative; padding: 1rem; }
+            .admin-main { margin-left: 0; padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-mesh">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <aside class="sidebar">
+        <a class="sidebar-brand" href="index.html">Agrilink Admin</a>
+        <nav class="nav flex-column gap-2">
+            <a class="nav-link" href="admin-dashboard.html">Dashboard</a>
+            <a class="nav-link" href="admin-approval.html">Approve Products</a>
+            <a class="nav-link" href="admin-catalog.html">Manage Catalog</a>
+            <a class="nav-link" href="admin-warehouse.html">Warehouse</a>
+            <a class="nav-link active" href="admin-transactions.html">System Transactions</a>
+        </nav>
+    </aside>
+
+    <main class="admin-main">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start gap-3 mb-5 fade-in-up stagger-1">
+            <div>
+                <h1 class="display-6 fw-bold mb-2" style="color: var(--primary);">Total System Transactions</h1>
+                <p class="text-muted mb-0" style="font-size: 1.1rem;">View all customer orders and platform revenue.</p>
+            </div>
+            <a href="index.html" class="btn btn-outline-secondary rounded-pill px-4 fw-bold shadow-sm" style="background: white;">Logout</a>
+        </div>
+
+        <div class="row mb-5 g-4 fade-in-up stagger-2">
+            <div class="col-md-4">
+                <div class="glass-card text-center h-100 d-flex flex-column justify-content-center p-4">
+                    <h6 class="text-uppercase text-muted fw-bold mb-3" style="letter-spacing: 1px;">Total Platform Revenue</h6>
+                    <h2 id="totalRevenue" class="fw-bold mb-0" style="color: #059669; font-size: 2.5rem;">$0.00</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card text-center h-100 d-flex flex-column justify-content-center p-4">
+                    <h6 class="text-uppercase text-muted fw-bold mb-3" style="letter-spacing: 1px;">Total Platform Profit</h6>
+                    <h2 id="totalProfit" class="fw-bold mb-0" style="color: #d97706; font-size: 2.5rem;">$0.00</h2>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="glass-card text-center h-100 d-flex flex-column justify-content-center p-4">
+                    <h6 class="text-uppercase text-muted fw-bold mb-3" style="letter-spacing: 1px;">Total Orders</h6>
+                    <h2 id="totalOrdersCount" class="fw-bold mb-0" style="color: #4f46e5; font-size: 2.5rem;">0</h2>
+                </div>
+            </div>
+        </div>
+
+        <div id="statusMsg" class="mb-4 fw-bold text-muted fade-in-up stagger-3">Loading transactions...</div>
+
+        <div class="glass-card p-0 overflow-hidden fade-in-up stagger-3 mb-5">
+            <div class="table-responsive">
+                <table class="table w-100">
+                    <thead>
+                        <tr>
+                            <th>Order ID & Date</th>
+                            <th>Customer</th>
+                            <th>Product Details</th>
+                            <th>Quantity</th>
+                            <th>Transaction Breakdown</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+<script>
+  function statusBadge(status) {
+      switch (status) {
+          case 'PENDING': return '<span class="badge bg-warning">Pending</span>';
+          case 'DELIVERED': return '<span class="badge bg-success">Delivered</span>';
+          default: return `<span class="badge bg-secondary">${escapeHtml(status)}</span>`;
+      }
+  }
+
+  async function loadTransactions() {
+    const statusEl = document.getElementById('statusMsg');
+    
+    try {
+        const res = await fetch('/api/orders');
+        if (!res.ok) throw new Error('Failed to fetch orders');
+        
+        const orders = await res.json();
+        
+        orders.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
+
+        const tbody = document.getElementById('txBody');
+        tbody.innerHTML = '';
+        
+        if (!orders || orders.length === 0) {
+            tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted py-5">No transactions found.</td></tr>';
+            statusEl.textContent = 'No transactions found.';
+            return;
+        }
+
+        statusEl.textContent = `Showing ${orders.length} transaction(s)`;
+        document.getElementById('totalOrdersCount').textContent = orders.length;
+
+        let totalRevenue = 0;
+        let totalProfit = 0;
+
+        for (const o of orders) {
+            totalRevenue += o.totalAmount;
+            const farmerPayout = o.product ? (o.product.price * o.quantity) : 0;
+            const platformProfit = o.totalAmount - farmerPayout;
+            totalProfit += platformProfit;
+            
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>
+                    <strong style="color: var(--primary);">${escapeHtml(o.orderId)}</strong><br>
+                    <small class="text-muted fw-bold">${escapeHtml(o.orderDate)}</small>
+                </td>
+                <td>
+                    <span class="fw-bold text-dark">${escapeHtml(o.customer?.name || 'Unknown')}</span><br>
+                    <small class="text-muted">${escapeHtml(o.customer?.userId || '')}</small>
+                </td>
+                <td>
+                    <span class="fw-bold">${escapeHtml(o.product?.name || 'Unknown')}</span> (Grade ${escapeHtml(o.product?.grade || '')})<br>
+                    <small class="text-muted">Farmer: <span class="fw-bold">${escapeHtml(o.product?.farmerId || 'Unknown')}</span></small>
+                </td>
+                <td><span class="badge bg-light">${o.quantity} kg</span></td>
+                <td>
+                    <div class="tx-breakdown" style="font-size: 0.85rem;">
+                        <span><span class="text-muted">Customer Paid:</span> <strong style="color: #059669;">$${Number(o.totalAmount).toFixed(2)}</strong></span>
+                        <span><span class="text-muted">Farmer Earned:</span> <strong style="color: #4338ca;">$${Number(farmerPayout).toFixed(2)}</strong></span>
+                        <span><span class="text-muted">Platform Profit:</span> <strong style="color: #d97706;">$${Number(platformProfit).toFixed(2)}</strong></span>
+                    </div>
+                </td>
+                <td>${statusBadge(o.status)}</td>
+            `;
+            tbody.appendChild(tr);
+        }
+
+        document.getElementById('totalRevenue').textContent = '$' + totalRevenue.toFixed(2);
+        document.getElementById('totalProfit').textContent = '$' + totalProfit.toFixed(2);
+    } catch (e) {
+        console.error(e);
+        statusEl.textContent = 'Failed to load transactions.';
+        document.getElementById('txBody').innerHTML = '<tr><td colspan="6" class="text-center text-danger py-5">Error loading data.</td></tr>';
+    }
+  }
+
+  function escapeHtml(s) {
+    return (s || '').toString().replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+
+  loadTransactions();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
